@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Bujjii 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffd6e8,#fff);
+    text-align:center;
+    color:#c2185b;
+    overflow-x:hidden;
+}
+
+.container{
+    padding:50px 20px;
+}
+
+.card{
+    background:white;
+    border-radius:30px;
+    padding:35px;
+    margin:40px auto;
+    max-width:520px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.quote{
+    font-size:1.35em;
+    line-height:1.8;
+}
+
+button{
+    margin:15px;
+    background:#ff4d88;
+    color:white;
+    border:none;
+    padding:12px 40px;
+    border-radius:30px;
+    font-size:1em;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e6005c;
+}
+
+/* floating emojis */
+.emoji{
+    position:fixed;
+    top:-10px;
+    font-size:24px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+/* music button */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#ff4d88;
+    color:white;
+    padding:12px 18px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+<div class="music-btn" onclick="playMusic()">🎶</div>
+
+<div class="container">
+    <h1>💖 My Love Story With You Bujjii 💖</h1>
+    <h3>— From Your Pradeep 🥰</h3>
+
+    <div class="card" id="card">
+        <div class="quote" id="quote"></div>
+        <button onclick="next()">Next 💕</button>
+    </div>
+</div>
+
+<script>
+const quotes = [
+"💞 Bujjii… nee peru vinagane naa heart automatic ga smile chestundi.",
+"💖 Naa life lo chaala mandi unnaru… kaani naa world motham nuvve.",
+"🥹 Nenu weak ayinappudu strength nuvve, strong ayinappudu reason nuvve.",
+"💕 Naa roju start ayina, end ayina… madhyalo unna thought kuda nuvve.",
+"🌸 Nuvvu navvithe naa problems anni silent ayipothayi.",
+"💫 Ee world motham opposite ayina, nee hand naa hand lo undali.",
+"❤️ Bujjii, nuvvu naa habit kaadu… naa necessity.",
+"🥰 Naa happiness ki definition nuvve."
+];
+
+let i = 0;
+document.getElementById("quote").innerText = quotes[i];
+
+function next(){
+    i++;
+    if(i < quotes.length){
+        document.getElementById("quote").innerText = quotes[i];
+    } else {
+        document.getElementById("card").innerHTML = `
+        <h2>💍 Will You Marry Me Bujjii? 💍</h2>
+        <p class="quote">Naa life motham nee tho share cheyyali 🥹💖</p>
+        <button onclick="yes()">YES 💖</button>
+        <button onclick="no()">NO 😜</button>
+        `;
+    }
+}
+
+function yes(){
+    document.getElementById("card").innerHTML = `
+    <h2>😍 She Said YES 😍</h2>
+    <p class="quote">
+    Nuvvu naa life lo best decision 💖<br>
+    Forever nenu + nuvvu 💍💞<br>
+    I love you endlessly Bujjii 💋
+    </p>
+    `;
+}
+
+function no(){
+    alert("NO option work avvadu 😜💔 Try again!");
+}
+
+function playMusic(){
+    const m=document.getElementById("music");
+    if(m.paused){ m.play(); } else { m.pause(); }
+}
+
+// floating emojis
+const emojis = ["💖","💕","💞","💋","🥰","😍","❤️","💍"];
+setInterval(()=>{
+    const e = document.createElement("div");
+    e.className="emoji";
+    e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6000);
+},300);
+</script>
+
+</body>
+</html>
